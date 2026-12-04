@@ -1,6 +1,6 @@
 export default {
   "title": "Donation Radar",
-  "intro": "Explore reported federal contributions and compare return versions. Keep source corrections visible without guessing who a contributor is.",
+  "intro": "Explore 2023 federal party contributions. Pick a province, compare submitted and reviewed totals, or inspect the individual records behind a party’s figures.",
   "eyebrow": "POLITICAL FINANCING / REPORTED CONTRIBUTIONS",
   "accent": "#80503b",
   "tint": "#f6e9e0",
@@ -11,7 +11,7 @@ export default {
     "Directed contributions to leadership contestants are kept separate from ordinary party contributions. Names can refer to different people, and one person can appear in several forms. Counts describe reported records, never unique donors."
   ],
   "id": "donationradar",
-  "explorer-title": "Follow the record.",
+  "explorer-title": "Search 2023 party contributions",
   "cadence": "Weekly automated collection. Source dates and capture dates are shown separately.",
   "facets": [
     {
@@ -42,8 +42,8 @@ export default {
       "money": true
     },
     {
-      "key": "period",
-      "label": "Fiscal period"
+      "key": "date",
+      "label": "Contribution date"
     },
     {
       "key": "version",
@@ -68,6 +68,8 @@ export default {
     "kind": "ordinary"
   },
   "controls": [
+    {"key":"min","label":"Minimum amount (CAD)"},
+    {"key":"max","label":"Maximum amount (CAD)"},
     {
       "key": "province",
       "label": "Province / territory",

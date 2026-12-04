@@ -5,8 +5,10 @@ Explore reported federal contributions and compare return versions. Keep source 
 Open https://coolcode.ca/donationradar/
 
 <!-- coolcode:guide -->
-Choose a province and submitted or reviewed 2023 annual returns. Ordinary and directed contributions remain separate. A reported name is not a resolved identity; similar names must not be combined as one person.
+Try a party or amount shortcut from the selected province’s submitted or reviewed 2023 annual returns. Ordinary and directed contributions remain separate. A reported name is not a resolved identity; similar names must not be combined as one person.
 <!-- /coolcode:guide -->
+
+The examples come from the selected province, return version and archive capture. They reset the search, party, contribution type and amount range. Choose a different province to see its parties and amounts. The return comparison uses province, party and type across both versions, independent of text and amount filters. CSV exports include the matching contribution dates. No extra refresh or service is needed. Run the tests and build below, then push to main for Pages publication.
 
 ## Sources and interpretation
 
