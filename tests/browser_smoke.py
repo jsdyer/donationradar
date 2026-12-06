@@ -25,6 +25,19 @@ with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
   page.locator('body').press('Control+Home');(ROOT/'browser-checks').mkdir(exist_ok=True);page.screenshot(path=str(ROOT/'browser-checks/desktop.png'),full_page=True)
   page.set_viewport_size({'width':390,'height':844});page.screenshot(path=str(ROOT/'browser-checks/mobile.png'),full_page=True)
   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'), page.evaluate("Array.from(document.querySelectorAll('body *')).filter(el=>el.getBoundingClientRect().right>innerWidth+1 && !el.closest('.table-wrap, .heat-scroll, #history')).map(el=>({tag:el.tagName,cls:el.className,width:el.getBoundingClientRect().width,text:el.textContent.slice(0,120)})).slice(0,12)")
+  page.goto(f'http://127.0.0.1:{server.server_address[1]}/?province=UNKNOWN#pooled-note')
+  page.locator('#pooled-note').wait_for()
+  assert 'grouped' in page.locator('#pooled-note').inner_text()
+  assert page.locator('#control-province').input_value()=='UNKNOWN'
+  assert page.locator('#national-total').inner_text().startswith('$')
+  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+  page.locator('[aria-controls="party-list"]').click()
+  assert page.locator('#party-list li').last.is_visible()
+  page.locator('#party-list summary').first.click()
+  page.locator('#party-list details[open] button').filter(has_text='BC ·').click()
+  page.locator('#rows tr').first.wait_for(timeout=60000)
+  assert page.locator('#control-province').input_value()=='BC'
+  assert page.locator('#filter-entity').input_value()
   assert not errors,errors
   browser.close()
  server.shutdown()

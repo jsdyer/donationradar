@@ -1,6 +1,6 @@
 export default {
   "title": "Donation Radar",
-  "intro": "Explore 2023 federal party contributions. Pick a province, compare submitted and reviewed totals, or inspect the individual records behind a party’s figures.",
+  "intro": "Compare federal parties across Canada in 2023. Follow a total into the reported records and see where one row combines thousands of dollars in smaller contributions.",
   "eyebrow": "POLITICAL FINANCING / REPORTED CONTRIBUTIONS",
   "accent": "#80503b",
   "tint": "#f6e9e0",
@@ -88,7 +88,7 @@ export default {
         },
         {
           "value": "NA",
-          "label": "NA"
+          "label": "Coded NA"
         },
         {
           "value": "NB",
@@ -128,7 +128,7 @@ export default {
         },
         {
           "value": "UNKNOWN",
-          "label": "UNKNOWN"
+          "label": "No province supplied"
         },
         {
           "value": "YT",

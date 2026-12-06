@@ -8,6 +8,10 @@ Open https://coolcode.ca/donationradar/
 Try a party or amount shortcut from the selected province’s submitted or reviewed 2023 annual returns. Ordinary and directed contributions remain separate. A reported name is not a resolved identity; similar names must not be combined as one person.
 <!-- /coolcode:guide -->
 
+The national comparison sums integer cents from reviewed ordinary contribution groups in the selected snapshot. Party and regional shares include rows without a province in the denominator. Open a party and choose a region to inspect its records. This resets the record filters to that reviewed selection. The national view stays independent of regional filters. The review comparison subtracts submitted ordinary totals from reviewed ordinary totals. Directed contributions have their own figure.
+
+Some contributor labels combine many smaller amounts. The explorer flags the “Contributions of $… or less” labels in the source. The amount on such a row is a group total. Open [the rows without a province](https://coolcode.ca/donationradar/?province=UNKNOWN#pooled-note) for examples. The under-$100 share counts rows by their displayed amount, so a large grouped row can contain smaller contributions that this calculation cannot separate. Only the optional province code is read from the URL. Name searches remain local.
+
 The examples come from the selected province, return version and archive capture. They reset the search, party, contribution type and amount range. Choose a different province to see its parties and amounts. The return comparison uses province, party and type across both versions, independent of text and amount filters. CSV exports include the matching contribution dates. No extra refresh or service is needed. Run the tests and build below, then push to main for Pages publication.
 
 ## Sources and interpretation
