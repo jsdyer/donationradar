@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build a browser tool using Python's standard library; no network required."""
 from html import escape
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -73,6 +74,16 @@ def build(root=ROOT):
             page = page.replace(placeholder, markup if on_coolcode else "")
         if re.search(r"\{\{[A-Z_]+\}\}", page):
             raise ValueError("Unresolved template placeholder in web/index.html")
+        # Keep the module graph together across Pages cache refreshes.
+        modules = sorted(stage.glob("*.mjs"))
+        version = hashlib.sha256(b"".join(m.read_bytes() for m in modules)).hexdigest()[:16]
+        for module in modules:
+            ref = "./" + module.name
+            page = page.replace(f'"{ref}"', f'"{ref}?v={version}"')
+        for module in modules:
+            source = module.read_text(encoding="utf-8")
+            source = re.sub(r"""(from ['"]\./[a-z-]+\.mjs)(['"])""", rf"\1?v={version}\2", source)
+            module.write_text(source, encoding="utf-8")
         index.write_text(page, encoding="utf-8")
         (stage / ".nojekyll").touch()
         from build_data import assemble

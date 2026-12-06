@@ -1,3 +1,4 @@
+import {regions} from './national.mjs';
 export default {
   "title": "Donation Radar",
   "intro": "Compare federal parties across Canada in 2023. Follow a total into the reported records and see where one row combines thousands of dollars in smaller contributions.",
@@ -73,68 +74,7 @@ export default {
     {
       "key": "province",
       "label": "Province / territory",
-      "options": [
-        {
-          "value": "AB",
-          "label": "AB"
-        },
-        {
-          "value": "BC",
-          "label": "BC"
-        },
-        {
-          "value": "MB",
-          "label": "MB"
-        },
-        {
-          "value": "NA",
-          "label": "Coded NA"
-        },
-        {
-          "value": "NB",
-          "label": "NB"
-        },
-        {
-          "value": "NL",
-          "label": "NL"
-        },
-        {
-          "value": "NS",
-          "label": "NS"
-        },
-        {
-          "value": "NT",
-          "label": "NT"
-        },
-        {
-          "value": "NU",
-          "label": "NU"
-        },
-        {
-          "value": "ON",
-          "label": "ON"
-        },
-        {
-          "value": "PE",
-          "label": "PE"
-        },
-        {
-          "value": "QC",
-          "label": "QC"
-        },
-        {
-          "value": "SK",
-          "label": "SK"
-        },
-        {
-          "value": "UNKNOWN",
-          "label": "No province supplied"
-        },
-        {
-          "value": "YT",
-          "label": "YT"
-        }
-      ],
+      "options": Object.entries(regions).map(([value,label])=>({value,label})),
       "default": "BC"
     },
     {

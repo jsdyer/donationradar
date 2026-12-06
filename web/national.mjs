@@ -29,3 +29,27 @@ export function national(records) {
 }
 
 export const pooled = r => /^Contributions of \$[\d,.]+ or less\b/i.test(r.contributor || '');
+
+export const regions = {
+  ALL:'All Canada', AB:'Alberta (AB)', BC:'British Columbia (BC)', MB:'Manitoba (MB)',
+  NB:'New Brunswick (NB)', NL:'Newfoundland and Labrador (NL)', NT:'Northwest Territories (NT)',
+  NS:'Nova Scotia (NS)', NU:'Nunavut (NU)', ON:'Ontario (ON)', PE:'Prince Edward Island (PE)',
+  QC:'Quebec (QC)', SK:'Saskatchewan (SK)', YT:'Yukon (YT)',
+  UNKNOWN:'No province supplied', NA:'Coded NA'
+};
+
+// Cross-check the file list against independent counts in this same snapshot.
+// Never present a partial download as a complete national search.
+export function filesFor(raw, province, version) {
+  const match = r => r.version===version && (province==='ALL' || r.province===province);
+  const expected = new Map();
+  for (const r of raw.aggregates.filter(match)) {
+    expected.set(r.province,(expected.get(r.province)||0)+r.rows);
+  }
+  const files = raw.source_shards.filter(match);
+  for (const f of files) {
+    if (expected.get(f.province)!==f.count || !expected.delete(f.province)) throw Error('Inconsistent regional index');
+  }
+  if (!files.length || expected.size) throw Error('Missing regional data');
+  return files;
+}

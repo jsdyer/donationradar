@@ -1,5 +1,17 @@
 export const textValue=v=>Array.isArray(v)?v.join(' · '):v===null||v===undefined?'Not reported':String(v);
-export function filterRows(rows,{q='',facets={},min='',max='',amountField='amount'}={}){const words=q.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);return rows.filter(r=>words.every(w=>Object.values(r).some(v=>textValue(v).toLocaleLowerCase().includes(w)))&&Object.entries(facets).every(([k,v])=>!v||(Array.isArray(r[k])?r[k].includes(v):String(r[k]??'')===v))&&(min===''||Number.isFinite(r[amountField])&&r[amountField]>=Number(min))&&(max===''||Number.isFinite(r[amountField])&&r[amountField]<=Number(max)));}
+export function filterRows(rows,{q='',facets={},min='',max='',amountField='amount'}={}) {
+ const words=q.toLowerCase().trim().split(/\s+/).filter(Boolean);
+ const filters=Object.entries(facets).filter(([,v])=>v);
+ return rows.filter(r=>{
+   const n=r[amountField];
+   if ((min!=='' && (!Number.isFinite(n)||n<Number(min))) ||
+       (max!=='' && (!Number.isFinite(n)||n>Number(max)))) return false;
+   for(const [k,v] of filters) if(Array.isArray(r[k])?!r[k].includes(v):String(r[k]??'')!==v) return false;
+   if(!words.length) return true;
+   const text=Object.values(r).map(textValue).join(' ').toLowerCase();
+   return words.every(w=>text.includes(w));
+ });
+}
 export function counts(rows,key){const out=new Map();for(const r of rows)for(const value of Array.isArray(r[key])?new Set(r[key]):[r[key]??'Not reported'])out.set(String(value),(out.get(String(value))||0)+1);return [...out].map(([label,value])=>({label,value})).sort((a,b)=>b.value-a.value||a.label.localeCompare(b.label));}
 export function sum(rows,key){return rows.reduce((n,r)=>n+(Number.isFinite(r[key])?r[key]:0),0);}
 export function mean(values){const a=values.filter(Number.isFinite);return a.length?a.reduce((a,b)=>a+b,0)/a.length:null;}

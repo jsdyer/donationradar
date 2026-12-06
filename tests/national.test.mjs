@@ -18,3 +18,16 @@ test('group labels are identified by wording, independently of province or amoun
  assert.equal(pooled({contributor:'Contributions of $20 or less'}),true);
  assert.equal(pooled({province:'UNKNOWN',amount:7000000}),false);
 });
+
+import {filesFor} from '../web/national.mjs';
+import {analyse} from '../web/model.mjs';
+test('national searches include missing codes and keep versions separate, even in comparisons',()=>{
+ const aggregates=['reviewed','submitted'].flatMap(version=>['PE','NA','UNKNOWN'].map(province=>({version,province,kind:'ordinary',rows:2,amount_cents:version==='reviewed'?200:100})));
+ const source_shards=aggregates.map(({version,province,rows:count})=>({version,province,count}));
+ const raw={aggregates,source_shards};
+ assert.deepEqual(filesFor(raw,'ALL','reviewed'),source_shards.slice(0,3));
+ assert.deepEqual(filesFor(raw,'PE','submitted'),[source_shards[3]]);
+ assert.deepEqual(analyse([],{province:'ALL',version:'reviewed',facets:{kind:'ordinary'}},raw).panels[1].items,[{label:'reviewed',value:6},{label:'submitted',value:3}]);
+ for(const files of [source_shards.slice(1),[...source_shards,source_shards[0]],[{...source_shards[0],count:1},...source_shards.slice(1)]])
+   assert.throws(()=>filesFor({...raw,source_shards:files},'ALL','reviewed'));
+});

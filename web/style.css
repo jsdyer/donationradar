@@ -43,3 +43,8 @@ header{min-height:58px}
  .rankings li strong{text-align:left}
  header nav{flex-wrap:wrap;justify-content:end;gap:.25rem .7rem}
 }
+
+#region-control{min-width:0}
+#progress:empty{display:none}
+#progress{font-weight:650;margin:.5rem 0}
+.hero nav #national-search{font-weight:700}

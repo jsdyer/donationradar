@@ -1,5 +1,5 @@
 from pathlib import Path
-import contextlib,http.server,socketserver,threading
+import json,contextlib,http.server,socketserver,threading
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -34,10 +34,33 @@ with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
   page.locator('[aria-controls="party-list"]').click()
   assert page.locator('#party-list li').last.is_visible()
   page.locator('#party-list summary').first.click()
-  page.locator('#party-list details[open] button').filter(has_text='BC ·').click()
+  page.locator('#party-list details[open] button').filter(has_text='British Columbia (BC) ·').click()
   page.locator('#rows tr').first.wait_for(timeout=60000)
   assert page.locator('#control-province').input_value()=='BC'
   assert page.locator('#filter-entity').input_value()
+  page.locator('#reset-search').click()
+  page.locator('#query').fill('2023-01')
+  page.locator('#national-search').click()
+  page.locator('#rows tr').first.wait_for(timeout=60000)
+  assert page.locator('#query').input_value()=='2023-01'
+  assert page.locator('#control-province').input_value()=='ALL'
+  assert '2023-01' not in page.url
+  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+  page.locator('#reset-search').click()
+  raw=json.loads((ROOT/'data/current.json').read_text())
+  for version in ['reviewed','submitted']:
+   if version=='submitted':page.locator('#control-version').select_option(version)
+   page.locator('#rows tr').first.wait_for(timeout=60000)
+   n=sum(a['rows'] for a in raw['aggregates'] if a['version']==version and a['kind']=='ordinary')
+   assert f'{n:,}' in page.locator('#results').inner_text()
+  page.locator('#control-province').select_option('PE')
+  page.locator('#rows tr').first.wait_for()
+  assert page.locator('#rows tr td:nth-child(3)').all_text_contents()==['PE']*page.locator('#rows tr').count()
+  missing=next(x['file'] for x in raw['source_shards'] if x['version']=='reviewed' and x['province']=='BC')
+  page.route('**/'+missing,lambda route:route.abort())
+  page.goto(f'http://127.0.0.1:{server.server_address[1]}/?province=ALL#explorer')
+  page.get_by_text('No partial results',exact=False).first.wait_for(timeout=60000)
+  assert not page.locator('#rows tr').count() and page.locator('#export').is_disabled()
   assert not errors,errors
   browser.close()
  server.shutdown()

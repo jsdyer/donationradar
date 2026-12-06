@@ -1,10 +1,10 @@
-import {national, rank, pooled} from './national.mjs';
+import {national, rank, pooled, regions as names} from './national.mjs';
 
 const $ = id => document.getElementById(id);
 const money = cents => (cents/100).toLocaleString('en-CA',{style:'currency',currency:'CAD'});
 const number = n => n.toLocaleString('en-CA');
 const pct = (a,b) => b ? (100*a/b).toFixed(1)+'%' : '—';
-const region = key => ({UNKNOWN:'No province supplied', NA:'Coded NA'})[key] || key;
+const region = key => names[key] || key;
 function node(tag,text) {
   const n = document.createElement(tag);
   n.textContent = text;
@@ -46,6 +46,7 @@ export function overview(raw, open) {
       if (byParty) {
         control.append(node('summary',label));
         const sub = node('div','');
+        sub.append(action('All Canada · '+money(item.cents),()=>open('ALL','ordinary',item.label)));
         for (const area of rank(raw.aggregates.filter(x=>x.version==='reviewed' && x.kind==='ordinary' && x.entity===item.label),'province')) {
           sub.append(action(region(area.label)+' · '+money(area.cents),()=>open(area.label,'ordinary',item.label)));
         }
